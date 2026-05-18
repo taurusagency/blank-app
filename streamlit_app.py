@@ -73,9 +73,9 @@ if st.button("🚀 Genera Contenuto Perfetto (€0)"):
                 altezza_h = int((float(img_logo.size[1]) * float(proporzione)))
                 img_logo_ridimensionato = img_logo.resize((larghezza_target, altezza_h), Image.Resampling.LANCZOS)
                 
-                pos_x = (1080 - l_target) // 2 if 'l_target' in locals() else (1080 - l_target) // 2
-                pos_x = (1080 - l_target) // 2 if 'l_target' in locals() else (1080 - larghezza_target) // 2
-                pos_y = (1920 - altezza_h) // 2
+                              pos_x = (1080 - 900) // 2
+                 pos_y = (1920 - altezza_h) // 2
+
                 
                 # Incolla sopra l'ufficio
                 img_sfondo.paste(img_logo_ridimensionato, (pos_x, pos_y), img_logo_ridimensionato.convert("RGBA") if img_logo_ridimensionato.mode == "RGBA" else None)
