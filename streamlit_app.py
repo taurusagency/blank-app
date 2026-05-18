@@ -69,13 +69,12 @@ if st.button("🚀 Genera Contenuto Perfetto (€0)"):
                 # Elaborazione e centratura del volantino caricato
                 img_logo = Image.open(file_logo)
                 larghezza_target = 900
-                proporzione = l_target / float(img_logo.size[0]) if 'l_target' in locals() else 900 / float(img_logo.size[0])
+                proporzione = 900 / float(img_logo.size[0])
                 altezza_h = int((float(img_logo.size[1]) * float(proporzione)))
-                img_logo_ridimensionato = img_logo.resize((larghezza_target, altezza_h), Image.Resampling.LANCZOS)
+                img_logo_ridimensionato = img_logo.resize((900, altezza_h), Image.Resampling.LANCZOS)
                 
-                              pos_x = (1080 - 900) // 2
-                 pos_y = (1920 - altezza_h) // 2
-
+                pos_x = (1080 - 900) // 2
+                pos_y = (1920 - altezza_h) // 2
                 
                 # Incolla sopra l'ufficio
                 img_sfondo.paste(img_logo_ridimensionato, (pos_x, pos_y), img_logo_ridimensionato.convert("RGBA") if img_logo_ridimensionato.mode == "RGBA" else None)
@@ -116,4 +115,6 @@ if st.button("🚀 Genera Contenuto Perfetto (€0)"):
                 
             except Exception as e:
                 st.error(f"Errore tecnico durante la generazione: {e}")
+
+                
 
